@@ -170,7 +170,7 @@ using (bucket_id = 'store-assets' and public.is_admin());
 -- SET ADMIN:
 -- 1. Buat user melalui Supabase Dashboard > Authentication > Users > Add user.
 -- 2. Salin UUID user tersebut, lalu jalankan query di bawah dengan UUID yang benar:
--- update public.profiles set role = 'admin' where id = 'PASTE-AUTH-USER-UUID-HERE';
+-- update public.profiles set role = 'admin' where id = 'da07ad43-251d-4970-b420-027caaec5515';
 
 -- Contoh data awal (opsional):
 -- insert into public.payment_methods(name,type,account_number,account_holder,instructions,sort_order)
