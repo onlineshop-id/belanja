@@ -52,7 +52,13 @@ const demoProducts=[
 {id:'demo-6',name:'BT21 Tata Plushie 30cm',category:'Plush',price:32.99,old_price:42,rating:5,reviews:980,stock:9,image_url:'https://images.unsplash.com/photo-1559454403-b8fb88521f11?w=800',description:'Soft plush collectible.'}
 ];
 let products=[],payments=[],cart=JSON.parse(localStorage.getItem('borae_cart')||'{}'),wishlist=JSON.parse(localStorage.getItem('borae_wish')||'[]'),activeCat='All',currentId=null,modalQty=1,promoApplied=false;
-const money=n=>'$'+Number(n||0).toFixed(2), byId=id=>products.find(p=>String(p.id)===String(id));
+
+const money = n => new Intl.NumberFormat('id-ID', {
+  style: 'currency',
+  currency: 'IDR',
+  minimumFractionDigits: 0,
+  maximumFractionDigits: 0
+}).format(Number(n || 0));, byId=id=>products.find(p=>String(p.id)===String(id));
 function safe(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 async function loadStore(){
  if(db){try{
