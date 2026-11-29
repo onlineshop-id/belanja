@@ -91,7 +91,103 @@ function openCheckout(){if(!Object.keys(cart).length)return alert('Keranjang mas
 function openMasuk(){document.getElementById('loginModal').classList.add('show')}
 async function customerMasuk(){if(!db)return alert('Koneksi Supabase belum dikonfigurasi');let{error}=await db.auth.signInWithPassword({email:document.getElementById('loginEmail').value,password:document.getElementById('loginPassword').value});if(error)return alert(error.message);alert('Masuk successful');closeAll()}
 async function customerSignup(){if(!db)return alert('Koneksi Supabase belum dikonfigurasi');let{error}=await db.auth.signUp({email:document.getElementById('loginEmail').value,password:document.getElementById('loginPassword').value});alert(error?error.message:'Silakan cek email untuk konfirmasi akun.')}
-async function placeOrder(){let n=document.getElementById('cName').value.trim(),e=document.getElementById('cEmail').value.trim(),a=document.getElementById('cAddress').value.trim(),city=document.getElementById('cCity').value.trim(),method=document.querySelector('input[name="payment"]:checked')?.value;if(!n||!e||!a||!city||!method)return alert('Mohon lengkapi nama, email, alamat, kota, dan metode pembayaran.');let t=calcTotals(),items=Object.entries(cart).map(([id,qty])=>{let p=byId(id);return p?{product_id:id,name:p.name,unit_price:priceIDR(p.price),quantity:qty}:null}).filter(Boolean);let orderId='BR-'+Date.now().toString().slice(-8);if(db){let{data,error}=await db.from('orders').insert({order_number:orderId,customer_name:n,email:e,phone:document.getElementById('cPhone').value,address:a,city,postal_code:document.getElementById('cPostal').value,items,subtotal:t.sub,discount:t.disc,shipping:t.ship,total:t.total,payment_method_id:method,payment_status:'pending',status:'new'}).select('order_number').single();if(error){console.error(error);return alert('Pesanan gagal disimpan: '+error.message)}orderId=data.order_number}else{alert('Mode demo: pesanan belum tersimpan ke database. Hubungkan Supabase untuk mengaktifkan penyimpanan pesanan.')}document.getElementById('orderId').textContent=orderId;closeAll();document.getElementById('successModal').classList.add('show');cart={};promoApplied=false;save();updateCart()}
+async function placeOrder() {
+  const n = document.getElementById('cName').value.trim();
+  const e = document.getElementById('cEmail').value.trim();
+  const phone = document.getElementById('cPhone').value.trim();
+  const a = document.getElementById('cAddress').value.trim();
+  const city = document.getElementById('cCity').value.trim();
+  const postal = document.getElementById('cPostal').value.trim();
+  const selected = document.querySelector('input[name="payment"]:checked');
+  const method = selected?.value;
+
+  if (!n || !e || !a || !city || !method) {
+    return alert('Mohon lengkapi data pesanan terlebih dahulu.');
+  }
+
+  const t = calcTotals();
+  const items = Object.entries(cart).map(([id, qty]) => {
+    const p = byId(id);
+    return p ? {
+      product_id: id,
+      name: p.name,
+      unit_price: priceIDR(p.price),
+      quantity: qty
+    } : null;
+  }).filter(Boolean);
+
+  const orderId = 'BR-' + Date.now().toString().slice(-8);
+  let finalOrderId = orderId;
+
+  if (db) {
+    const { data, error } = await db.from('orders').insert({
+      order_number: orderId,
+      customer_name: n,
+      email: e,
+      phone: phone,
+      address: a,
+      city: city,
+      postal_code: postal,
+      items: items,
+      subtotal: t.sub,
+      discount: t.disc,
+      shipping: t.ship,
+      total: t.total,
+      payment_method_id: method,
+      payment_status: 'pending',
+      status: 'new'
+    }).select('order_number').single();
+
+    if (error) {
+      console.error(error);
+      return alert('Gagal menyimpan pesanan: ' + error.message);
+    }
+
+    finalOrderId = data.order_number;
+  } else {
+    return alert('Koneksi database belum tersedia. Pesanan belum disimpan.');
+  }
+
+  const paymentName = selected.closest('.payment-choice')
+    .querySelector('b').textContent.trim();
+
+  const productList = items.map((item, i) =>
+    `${i + 1}. ${item.name} x${item.quantity} = ${money(item.unit_price * item.quantity)}`
+  ).join('\n');
+
+  const message = `
+💜 PESANAN BARU BORAE SHOP
+
+Nomor Pesanan: ${finalOrderId}
+
+DATA PEMBELI
+Nama: ${n}
+Email: ${e}
+WhatsApp: ${phone}
+Alamat: ${a}
+Kota: ${city}
+Kode Pos: ${postal}
+
+DETAIL PRODUK
+${productList}
+
+Subtotal: ${money(t.sub)}
+Diskon: ${money(t.disc)}
+Ongkir: ${money(t.ship)}
+TOTAL: ${money(t.total)}
+
+Metode Pembayaran: ${paymentName}
+Status: Menunggu Pembayaran
+
+Mohon konfirmasi pesanan saya. Terima kasih 💜
+  `.trim();
+
+  const adminNumber = '6285138988103';
+  const whatsappURL = 'https://wa.me/' + adminNumber +
+    '?text=' + encodeURIComponent(message);
+
+  window.location.href = whatsappURL;
+   }
 function closeAll(){document.querySelectorAll('.modal').forEach(m=>m.classList.remove('show'));document.getElementById('cartDrawer').classList.remove('open');document.getElementById('overlay').classList.remove('show')}
 document.getElementById('searchInput').addEventListener('input',renderProducts);
 document.getElementById('sortBy').addEventListener('change',renderProducts);
