@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8"><meta name="theme-color" content="#7b2ff7"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BORAE SHOP | Merchandise BTS untuk ARMY</title>
+<title>KPOP MERCH OFFICIAL| Merchandise BTS untuk ARMY</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
@@ -24,11 +24,12 @@ header{background:#fff;position:sticky;top:0;z-index:50;box-shadow:0 2px 12px #0
 <body>
 <div class="topbar" id="announcement">💜 GRATIS ONGKIR MINIMAL BELANJA Rp500.000 &nbsp;|&nbsp; KODE <b>BORAHAE10</b> DISKON 10%</div>
 <header><div class="nav">
-<a href="#" class="logo" id="storeLogo"><i class="fa-solid fa-heart"></i> BORAE <span>SHOP</span></a>
+<a href="#" class="logo" id="storeLogo"><i class="fa-solid fa-heart"></i> KPOP MERCH <span>OFFICIAL</span></a>
 <div class="search-box"><input id="searchInput" placeholder="Cari merchandise BTS..."><button onclick="renderProducts()"><i class="fa-solid fa-magnifying-glass"></i></button></div>
 <div class="nav-icons"><button class="icon-btn" onclick="showWishlist()" title="Favorit">❤️ <span class="badge" id="wishCount">0</span></button><button class="icon-btn" onclick="openMasuk()" title="Akun">👤</button><button class="icon-btn" onclick="toggleCart()" title="Keranjang">🛒 <span class="badge" id="cartCount">0</span></button></div>
 </div><div class="categories" id="catBar"></div></header>
-<div class="section"><div class="hero"><div><span style="background:#ffffff33;padding:6px 12px;border-radius:20px;font-size:12px;font-weight:800">✨ KOLEKSI TERBARU - BORAHAE</span><h1 id="heroTitle">Merchandise BTS<br>Untuk ARMY, Dari ARMY 💜</h1><p id="heroText">Album, lightstick, hoodie, dan koleksi favorit ARMY. Penuh cinta untuk BTS.</p><button class="hero-btn" onclick="scrollToProducts()">Belanja Sekarang →</button> <button class="hero-btn2" onclick="setCat('Album')">Lihat Album</button></div><div class="hero-img">💜🎤🎶</div></div></div>
+<div class="section"><div class="hero"><div><span style="background:#ffffff33;padding:6px 12px;border-radius:20px;font-size:12px;font-weight:800">✨ KOLEKSI TERBARU </span><h1 id="heroTitle">KPOP MERCH <br>OFFICIAL, Your K-POP Happy Place 💜</h1><p id="heroText">♡ Albums • Merch • Lightsticks
+Ship Every Day</p><button class="hero-btn" onclick="scrollToProducts()">Belanja Sekarang →</button> <button class="hero-btn2" onclick="setCat('Album')">Lihat Album</button></div><div class="hero-img">💜🎤🎶</div></div></div>
 <div class="section"><div class="section-head"><h2 id="resultTitle">Semua Produk</h2><div class="sort"><select id="sortBy" onchange="renderProducts()"><option value="featured">Unggulan</option><option value="low">Harga: Termurah</option><option value="high">Harga: Termahal</option><option value="rating">Rating Tertinggi</option></select></div></div><div class="grid" id="productGrid"></div><p id="noResult" style="display:none;text-align:center;padding:30px">Produk tidak ditemukan 😢 Coba kata kunci lain</p></div>
 <div class="features"><div class="feat"><i class="fa-solid fa-truck-fast"></i><b>Pengiriman Cepat</b><span>Pengiriman ke seluruh Indonesia</span></div><div class="feat"><i class="fa-solid fa-shield-halved"></i><b>Pembayaran Aman</b><span>Transaksi lebih nyaman</span></div><div class="feat"><i class="fa-solid fa-rotate-left"></i><b>Bantuan Pesanan</b><span>Hubungi layanan pelanggan</span></div><div class="feat"><i class="fa-solid fa-headset"></i><b>Layanan ARMY</b><span>Siap membantu kamu</span></div></div>
 <div class="overlay" id="overlay" onclick="closeAll()"></div><div class="drawer" id="cartDrawer"><h2>Keranjang Belanja <button class="close-btn" onclick="closeAll()">✕</button></h2><div id="cartList" style="margin-top:12px"></div><div style="margin-top:14px;background:#f8f5ff;padding:12px;border-radius:12px"><div style="display:flex;justify-content:space-between"><span>Subtotal</span><b id="subTotal">$0.00</b></div><div style="display:flex;justify-content:space-between;margin-top:6px"><span>Diskon</span><b id="discountAmt" style="color:green">-$0.00</b></div><div style="display:flex;justify-content:space-between;margin-top:6px"><span>Ongkos Kirim</span><b id="shipCost">$0.00</b></div><hr style="margin:10px 0"><div style="display:flex;justify-content:space-between;font-size:18px"><b>Total</b><b id="grandTotal" style="color:var(--primary)">$0.00</b></div><input id="promoInput" class="input" placeholder="Kode promo: BORAHAE10"><button onclick="applyPromo()" style="width:100%;padding:10px;border-radius:10px;border:1px solid var(--primary);background:#fff;color:var(--primary);font-weight:700">Gunakan Promo</button><p id="shipBar" style="font-size:13px;margin-top:8px"></p></div><button class="checkout-btn" onclick="openCheckout()">Lanjut ke Checkout 💜</button><button onclick="closeAll()" style="width:100%;margin-top:8px;padding:10px;border:0;background:#eee;border-radius:10px">Lanjut Belanja</button></div>
@@ -36,7 +37,7 @@ header{background:#fff;position:sticky;top:0;z-index:50;box-shadow:0 2px 12px #0
 <div class="modal" id="checkoutModal"><div class="modal-box" style="grid-template-columns:1fr;max-width:520px"><div class="modal-info"><button class="close-btn" onclick="closeAll()">✕</button><h2>Checkout 💜</h2><p style="color:#666;font-size:13px">Total pembayaran: <b id="checkoutTotal" style="color:var(--primary)"></b></p><input class="input" id="cName" placeholder="Nama Lengkap *"><input class="input" id="cEmail" type="email" placeholder="Email *"><input class="input" id="cPhone" placeholder="Nomor HP / WhatsApp"><input class="input" id="cAddress" placeholder="Alamat Lengkap *"><div style="display:flex;gap:8px"><input class="input" id="cCity" placeholder="Kota / Kabupaten *"><input class="input" id="cPostal" placeholder="Kode Pos"></div><label style="font-size:13px;font-weight:700">Metode Pembayaran</label><div id="paymentChoices"></div><button class="checkout-btn" onclick="placeOrder()">Buat Pesanan →</button></div></div></div>
 <div class="modal" id="successModal"><div class="modal-box" style="grid-template-columns:1fr;max-width:480px"><div class="success"><i class="fa-solid fa-circle-check"></i><h2 style="margin:12px 0 6px">Pesanan Diterima! Borahae 💜</h2><p style="color:#666">Order ID: <b id="orderId"></b><br>Tim kami akan menghubungi kamu untuk konfirmasi pembayaran.</p><button class="checkout-btn" onclick="closeAll()">Lanjut Belanja</button></div></div></div>
 <div class="modal" id="loginModal"><div class="modal-box" style="grid-template-columns:1fr;max-width:420px"><div class="modal-info"><button class="close-btn" onclick="closeAll()">✕</button><h2>Selamat Datang, ARMY 💜</h2><p style="color:#666;font-size:13px;margin:6px 0">Masuk untuk melihat pesanan dan favorit</p><input class="input" id="loginEmail" type="email" placeholder="Email"><input class="input" id="loginPassword" type="password" placeholder="Password"><button class="checkout-btn" onclick="customerMasuk()">Masuk</button><p style="text-align:center;font-size:13px;margin-top:10px">Belum punya akun? <a href="#" onclick="customerSignup();return false" style="color:var(--primary);font-weight:bold">Daftar</a></p></div></div></div>
-<footer><b id="footerName">BORAE SHOP 💜</b><br>Dibuat dengan cinta untuk ARMY<br><span id="footerNote">Belanja online dengan nyaman</span></footer>
+<footer><b id="footerName">KPOP MERCH OFFICIAL 💜</b><br>Dibuat dengan cinta untuk ARMY<br><span id="footerNote">Belanja online dengan nyaman</span></footer>
 <script>
 /* Isi dengan Project URL dan anon/public key dari Supabase Dashboard > Project Settings > API.
    Jangan pernah memasukkan service_role key ke file browser. */
@@ -196,7 +197,7 @@ Status: Menunggu Pembayaran
 Mohon konfirmasi pesanan saya. Terima kasih 💜
   `.trim();
 
-  const adminNumber = '6285138988103';
+  const adminNumber = '6285134839234';
   const whatsappURL = 'https://wa.me/' + adminNumber +
     '?text=' + encodeURIComponent(message);
 
