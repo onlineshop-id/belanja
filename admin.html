@@ -1,9 +1,6 @@
 <!DOCTYPE html>
-<html lang="id">
-<head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BORAE SHOP — Admin & Owner Dashboard</title>
-<style>
+
+<html lang="id"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>KPOP MERCH OFFICIAL — Admin &amp; Owner Dashboard</title><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/><link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/><style>
 :root{--primary:#7b2ff7;--secondary:#ec4899;--page:#f5f6fa}*{box-sizing:border-box;font-family:Arial,sans-serif}body{margin:0;background:var(--page);color:#222}.wrap{max-width:1150px;margin:auto;padding:24px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.panel{background:#fff;padding:20px;border-radius:14px;margin:16px 0;box-shadow:0 3px 14px #0000000a}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.tabs button,.btn{border:0;padding:10px 14px;border-radius:9px;background:#222;color:#fff;cursor:pointer;font-weight:bold}.tabs button.active,.primary{background:var(--primary)}.danger{background:#dc2626}.warning{background:#d97706}.btn:disabled{opacity:.55;cursor:not-allowed}.muted{color:#666;font-size:13px}.field{margin:10px 0}.field label{display:block;font-size:13px;font-weight:bold;margin-bottom:5px}.field input,.field textarea,.field select,.table select{width:100%;padding:11px;border:1px solid #ddd;border-radius:8px;background:#fff}.field textarea{min-height:80px;resize:vertical}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}.table{width:100%;border-collapse:collapse}.table th,.table td{text-align:left;padding:10px;border-bottom:1px solid #eee;font-size:13px;vertical-align:middle}.table img{width:48px;height:48px;object-fit:cover;border-radius:7px}.hidden{display:none!important}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.status{padding:11px 13px;background:#f1eaff;border-radius:8px;margin:10px 0;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}.status.error{background:#fff0f0;color:#991b1b}.status.success{background:#ecfdf3;color:#166534}.preview{max-width:140px;max-height:90px;object-fit:contain;display:block;margin:8px 0}.table-wrap{width:100%;overflow-x:auto}.hint{font-size:12px;color:#777;margin-top:5px}.actions{display:flex;gap:6px;flex-wrap:wrap}.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.role-badge{display:inline-block;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:bold;background:#f1eaff;color:var(--primary);margin-left:8px}.role-badge.owner{background:#fef3c7;color:#b45309}.pwd-pill{font-family:monospace;background:#f3f4f6;padding:4px 8px;border-radius:6px;font-size:13px;display:inline-block;margin-right:6px}@media(max-width:600px){.wrap{padding:12px}.panel{padding:14px}.table{min-width:680px}}
 
 /* Borae Shop dashboard — sidebar framework */
@@ -39,146 +36,251 @@ body{margin:0;background:#f5f6fa;color:var(--ink);overflow-x:hidden}
 @media(max-width:900px){.admin-layout{grid-template-columns:1fr}.admin-sidebar{position:fixed;top:0;left:0;width:260px;height:100vh;min-height:100vh;transform:translateX(-105%);transition:transform .25s;box-shadow:12px 0 35px #0002}.admin-sidebar.mobile-open{transform:translateX(0)}.menu-toggle{display:block}.admin-topbar{padding:0 16px}.admin-content{padding:15px}.topbar-actions #roleSubtitle{display:none!important}}
 @media(max-width:560px){.wrap>.top{padding:14px 16px}.wrap>.top h1{font-size:16px}.admin-topbar{height:64px}.topbar-actions{gap:5px}.topbar-actions .btn{padding:8px}.admin-content{padding:12px}.panel{padding:15px}.panel h2{font-size:16px}}
 
-</style>
-</head>
-<body>
-<main class="wrap">
- <div class="top">
-  <div>
-   <h1 style="margin-bottom:4px">BORAE SHOP — Panel Admin <span id="roleBadge" class="role-badge hidden"></span></h1>
-   <div id="roleSubtitle" class="muted">Kelola produk, logo, tema, pembayaran, dan pesanan.</div>
-  </div>
-  <button id="logoutBtn" class="btn danger hidden" type="button" onclick="logout()">Logout</button>
- </div>
- <div id="status" class="status">Menyiapkan halaman admin...</div>
 
- <section id="loginPanel" class="panel">
-  <h2>Login Admin / Owner</h2>
-  <p class="muted">Masuk menggunakan akun Admin E-Commerce atau Akun Owner Manajemen Akun.</p>
-  <form id="loginForm">
-   <div class="grid">
-    <div class="field"><label for="email">Email</label><input id="email" type="email" autocomplete="username" required></div>
-    <div class="field"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required></div>
-   </div>
-   <button id="loginBtn" class="btn primary" type="submit">Login</button>
-  </form>
- </section>
 
- <div id="dashboard" class="hidden">
-  <div class="admin-layout">
-   <aside class="admin-sidebar" id="adminSidebar">
-    <div class="side-brand"><div class="brand-mark">💜</div><div><b>BORAE SHOP</b><small>MANAGEMENT PANEL</small></div></div>
-    <div class="side-caption">MENU UTAMA</div>
-    <div class="tabs">
-     <button class="active" data-tab="orders" type="button" onclick="tab('orders',this)"><span>▤</span> Pesanan Masuk</button>
-     <button data-tab="products" type="button" onclick="tab('products',this)"><span>▣</span> Kelola Produk</button>
-     <button data-tab="payments" type="button" onclick="tab('payments',this)"><span>▤</span> Pembayaran</button>
-     <button data-tab="settings" type="button" onclick="tab('settings',this)"><span>◈</span> Logo & Tema</button>
-     <button id="accountsTabBtn" class="hidden" data-tab="accounts" type="button" onclick="tab('accounts',this)"><span>♙</span> Akun Pelanggan</button>
-    </div>
-    <div class="side-bottom"><a href="index.html" target="_blank">↗ Lihat Toko</a><div class="side-note">KPOP MERCH OFFICIAL<br>Admin workspace</div></div>
-   </aside>
-   <div class="admin-main">
-    <header class="admin-topbar"><div class="topbar-left"><button type="button" class="menu-toggle" onclick="document.getElementById('adminSidebar').classList.toggle('mobile-open')">☰</button><div><b id="activePanelTitle">Dashboard</b><small>Kelola operasional toko K-POP kamu</small></div></div><div class="topbar-actions"></div></header>
-    <div class="admin-content">
+        :root {
+            --sidebar-width: 260px;
+            --primary-dark: #111827;
+            --accent-color: #be185d;
+        }
+        * { font-family: 'Plus Jakarta Sans', sans-serif; }
+        body { background-color: #f1f5f9; color: #1e293b; overflow-x: hidden; }
 
-  <!-- TAB PRODUK -->
-  <section id="products" class="panel hidden">
-   <div class="section-head"><h2>Kelola Produk</h2><button class="btn primary" type="button" onclick="newProduct()">+ Tambah Produk</button></div>
-   <div id="productForm" class="hidden">
-    <h3 id="formTitle">Tambah Produk</h3>
-    <input id="pId" type="hidden">
-    <div class="grid">
-     <div class="field"><label for="pName">Nama produk *</label><input id="pName" maxlength="180" required></div>
-     <div class="field"><label for="pCategory">Kategori</label><input id="pCategory" maxlength="100"></div>
-     <div class="field"><label for="pPrice">Harga (Rp) *</label><input id="pPrice" type="number" min="0" step="1" required></div>
-     <div class="field"><label for="pOld">Harga coret (Rp)</label><input id="pOld" type="number" min="0" step="1"></div>
-     <div class="field"><label for="pStock">Stok</label><input id="pStock" type="number" min="0" step="1" value="0"></div>
-     <div class="field"><label for="pRating">Rating (opsional)</label><input id="pRating" type="number" min="0" max="5" step=".1" value="5"></div>
-    </div>
-    <div class="field"><label for="pDescription">Deskripsi</label><textarea id="pDescription"></textarea></div>
-    <div class="field"><label for="pImageFile">Foto produk (upload ke Supabase Storage)</label><input id="pImageFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif"><input id="pImage" placeholder="atau URL gambar https://..."><div class="hint">Format JPG, PNG, WEBP, atau GIF. Maksimal 5 MB.</div></div>
-    <img id="pPreview" class="preview" alt="Preview foto produk">
-    <label><input id="pActive" type="checkbox" checked> Tampilkan di toko</label>
-    <div class="row" style="margin-top:10px"><button class="btn primary" type="button" onclick="saveProduct()">Simpan Produk</button><button class="btn" type="button" onclick="cancelProduct()">Batal</button></div>
-   </div>
-   <div id="productsTable"></div>
-  </section>
+        /* Layout & Collapsible Sidebar */
+        .admin-wrapper {
+            display: flex;
+            min-height: 100vh;
+        }
+        .sidebar {
+            width: var(--sidebar-width);
+            background: var(--primary-dark);
+            color: #fff;
+            transition: transform 0.25s ease, margin-left 0.25s ease;
+            flex-shrink: 0;
+            z-index: 1045;
+        }
+        .sidebar.collapsed {
+            margin-left: calc(var(--sidebar-width) * -1);
+        }
+        .sidebar .nav-link {
+            color: #cbd5e1;
+            border-radius: 10px;
+            padding: 10px 14px;
+            margin-bottom: 4px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+        .sidebar .nav-link:hover, .sidebar .nav-link.active {
+            background: var(--accent-color);
+            color: #fff;
+        }
+        .sidebar-submenu {
+            padding-left: 0.75rem;
+            margin-bottom: 6px;
+            border-left: 2px solid rgba(255, 255, 255, 0.16);
+            margin-left: 1.1rem;
+        }
+        .sidebar-sublink {
+            color: #94a3b8;
+            font-size: 0.82rem;
+            padding: 6px 10px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            text-decoration: none;
+            margin-bottom: 2px;
+            transition: all 0.15s ease;
+        }
+        .sidebar-sublink:hover {
+            color: #fff;
+            background: rgba(255, 255, 255, 0.08);
+        }
+        .sidebar-sublink.active {
+            color: #fff;
+            background: rgba(255, 255, 255, 0.18);
+            font-weight: 600;
+        }
+        .main-content {
+            flex-grow: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+        }
+        .topbar {
+            background: #fff;
+            border-bottom: 1px solid #e2e8f0;
+            padding: 12px 20px;
+            position: sticky;
+            top: 0;
+            z-index: 1030;
+        }
 
-  <!-- TAB LOGO & TEMA -->
-  <section id="settings" class="panel hidden">
-   <h2>Logo & Tema Website</h2>
-   <div class="grid">
-    <div class="field"><label for="sName">Nama toko / nama brand</label><input id="sName" placeholder="Contoh: Purple Moon Store" maxlength="80"></div>
-    <div class="field"><label for="sAnnouncement">Pengumuman top bar</label><input id="sAnnouncement"></div>
-    <div class="field"><label for="sPrimary">Warna utama</label><input id="sPrimary" type="color" value="#7b2ff7"></div>
-    <div class="field"><label for="sSecondary">Warna sekunder</label><input id="sSecondary" type="color" value="#ec4899"></div>
-    <div class="field"><label for="sPage">Warna latar halaman</label><input id="sPage" type="color" value="#f8f5ff"></div>
-    <div class="field"><label for="sLogoFile">Upload logo</label><input id="sLogoFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif"><input id="sLogo" placeholder="atau URL logo https://..."></div>
-   </div>
-   <img id="sLogoPreview" class="preview" alt="Preview logo">
-   <div class="row">
-    <button class="btn primary" type="button" onclick="saveSettings()">Simpan Pengaturan</button>
-    <button class="btn" type="button" onclick="resetLogo()">Reset Logo</button>
-    <button class="btn" type="button" onclick="resetTheme()">Reset Tema</button>
-    <button class="btn danger" type="button" onclick="resetAppearance()">Reset Logo & Tema</button>
-   </div>
-  </section>
+        /* Hero Background Live Preview Box */
+        .hero-bg-preview {
+            height: 150px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #1f2937 0%, #0f172a 100%);
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            padding: 1rem 1.25rem;
+            color: #fff;
+        }
+        .hero-bg-preview-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.55);
+            z-index: 1;
+        }
+        .hero-bg-preview-content {
+            position: relative;
+            z-index: 2;
+        }
 
-  <!-- TAB METODE PEMBAYARAN -->
-  <section id="payments" class="panel hidden">
-   <div class="section-head">
-    <div>
-     <h2 style="margin:0">Metode Pembayaran (QRIS, E-Wallet, Transfer Bank, COD)</h2>
-     <p class="muted" style="margin:4px 0 0">Tambahkan QRIS, DANA, GoPay, OVO, ShopeePay, atau Transfer Bank agar muncul di checkout pelanggan.</p>
-    </div>
-    <button class="btn primary" type="button" onclick="newPayment()">+ Tambah Metode</button>
-   </div>
-   <div id="paymentForm" class="hidden" style="margin-top:14px;padding-top:14px;border-top:1px solid #eee">
-    <input id="payId" type="hidden">
-    <div class="grid">
-     <div class="field"><label for="payName">Nama metode *</label><input id="payName" placeholder="Contoh: QRIS All Payment / DANA / BCA"></div>
-     <div class="field"><label for="payType">Jenis *</label><select id="payType"><option value="qris">QRIS</option><option value="ewallet">E-Wallet (DANA / GoPay / OVO / ShopeePay)</option><option value="bank_transfer">Transfer Bank (BCA / BRI / Mandiri / BNI)</option><option value="cod">COD (Bayar di Tempat)</option><option value="other">Lainnya</option></select></div>
-     <div class="field"><label for="payAccount">Nomor Rekening / Nomor E-Wallet</label><input id="payAccount" placeholder="Contoh: 081234567890 atau 1234567890"></div>
-     <div class="field"><label for="payHolder">Nama Pemilik Rekening / Akun</label><input id="payHolder" placeholder="Contoh: PT Borae Shop Indonesia"></div>
-     <div class="field"><label for="paySort">Urutan tampil</label><input id="paySort" type="number" step="1" value="0"></div>
-     <div class="field"><label for="payFile">Upload gambar QRIS / Logo Bank</label><input id="payFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif"><input id="payImage" placeholder="atau URL gambar QR https://..."></div>
-    </div>
-    <div class="field"><label for="payInstructions">Instruksi pembayaran untuk pelanggan</label><textarea id="payInstructions" placeholder="Contoh: Silakan scan QRIS di bawah ini atau transfer sesuai total pesanan, lalu kirim bukti transfer ke WhatsApp admin."></textarea></div>
-    <label><input id="payActive" type="checkbox" checked> Aktifkan di halaman checkout</label>
-    <div class="row" style="margin-top:10px"><button class="btn primary" type="button" onclick="savePayment()">Simpan Metode</button><button class="btn" type="button" onclick="cancelPayment()">Batal</button></div>
-   </div>
-   <div id="paymentsTable" style="margin-top:14px"></div>
-  </section>
-
-  <!-- TAB PESANAN -->
-  <section id="orders" class="panel">
-   <div class="section-head"><h2>Pesanan Masuk</h2><button class="btn" type="button" onclick="loadOrders()">Muat ulang</button></div>
-   <div id="ordersTable"></div>
-  </section>
-
-  <!-- TAB KHUSUS ADMIN 2 (OWNER): MANAJEMEN AKUN PELANGGAN -->
-  <section id="accounts" class="panel hidden">
-   <div class="section-head">
-    <div>
-     <h2 style="margin:0">Manajemen Akun Pelanggan (Khusus Owner)</h2>
-     <p class="muted" style="margin:4px 0 0">Lihat informasi email, nomor telepon, kata sandi pelanggan, serta lakukan reset password acak (wajib diganti pelanggan saat login berikutnya).</p>
-    </div>
-    <button class="btn" type="button" onclick="loadAccounts()">Muat Ulang Akun</button>
-   </div>
-   <div class="field" style="max-width:360px">
-    <input id="accountSearch" placeholder="Cari email, nama, atau nomor HP pelanggan..." oninput="renderAccountsTable()">
-   </div>
-   <div id="resetResultBanner" class="status success hidden"></div>
-   <div id="accountsTable"></div>
-  </section>
-    </div>
-   </div>
-  </div>
- </div>
-</main>
-
-<script>
+        /* Mobile Responsive Fix: Sidebar tidak menutupi form */
+        @media (max-width: 991.98px) {
+            .sidebar {
+                position: fixed;
+                top: 0;
+                bottom: 0;
+                left: 0;
+                transform: translateX(-100%);
+                margin-left: 0 !important;
+                overflow-y: auto;
+            }
+            .sidebar.mobile-open {
+                transform: translateX(0);
+            }
+            .sidebar-backdrop {
+                display: none;
+                position: fixed;
+                inset: 0;
+                background: rgba(15, 23, 42, 0.5);
+                z-index: 1040;
+            }
+            .sidebar-backdrop.show {
+                display: block;
+            }
+        }
+    
+/* Reference dashboard shell, with KPOP admin panels retained */
+:root{--primary-dark:#21133a;--accent-color:#7b2ff7;--sidebar-width:260px;--primary:#7b2ff7;--secondary:#ec4899;--page:#f7f5fb}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:#f7f5fb;color:#282039;margin:0}
+#loginPanel{width:min(100%,430px);margin:0 auto;background:#fff;border:0;border-radius:22px;padding:30px;box-shadow:0 18px 55px rgba(35,20,59,.1)}
+#loginPanel h2{font-size:22px;font-weight:800;color:#24163a}#loginPanel .muted{color:#8b8298}
+#loginPanel input{width:100%;border:1px solid #e6e0ee;border-radius:10px;padding:12px;margin:6px 0 14px}
+#loginPanel .btn{background:#21133a;color:white;border:0;border-radius:10px;padding:12px 18px;font-weight:800}
+#dashboard{min-height:100vh}.admin-layout{display:flex;min-height:100vh;background:#f7f5fb}
+.admin-sidebar{width:260px;flex:0 0 260px;background:#171322;color:#fff;padding:22px 16px;display:flex;flex-direction:column;min-height:100vh;position:sticky;top:0;height:100vh;overflow:auto}
+.side-brand{display:flex;align-items:center;gap:12px;padding:7px 10px 24px;border-bottom:1px solid #ffffff18}.brand-mark{width:42px;height:42px;display:grid;place-items:center;background:#7b2ff7;border-radius:13px;font-size:21px}.side-brand b{font-size:14px;letter-spacing:.4px}.side-brand small{display:block;color:#aaa1bb;font-size:9px;letter-spacing:1.5px;margin-top:4px}
+.side-caption{font-size:10px;color:#8f849f;font-weight:800;letter-spacing:1.5px;padding:22px 10px 9px}
+.admin-sidebar .tabs{display:flex;flex-direction:column;gap:6px}.admin-sidebar .tabs button{border:0;background:transparent;color:#c9c1d4;text-align:left;padding:12px 13px;border-radius:10px;font-size:13px;font-weight:700}.admin-sidebar .tabs button:hover,.admin-sidebar .tabs button.active{background:#7b2ff7;color:#fff}
+.side-bottom{margin-top:auto;padding:20px 10px 4px;border-top:1px solid #ffffff18}.side-bottom a{color:#fff;text-decoration:none;font-size:13px;font-weight:700}.side-note{font-size:10px;color:#8e859d;margin-top:12px;line-height:1.6}
+.admin-main{min-width:0;flex:1}.admin-topbar{height:74px;background:#fff;border-bottom:1px solid #eee9f3;display:flex;align-items:center;justify-content:space-between;padding:0 28px;position:sticky;top:0;z-index:20}.topbar-left{display:flex;align-items:center;gap:14px}.topbar-left b{font-size:16px}.topbar-left small{display:block;color:#8c8299;font-size:11px;margin-top:3px}.menu-toggle{display:none;border:1px solid #e9e3f0;background:white;border-radius:9px;padding:8px 11px}
+.admin-content{padding:26px;max-width:1600px;margin:auto}.admin-content .panel{background:#fff;border:1px solid #eee9f3;border-radius:16px;padding:22px;box-shadow:0 5px 18px rgba(40,22,66,.035)}
+.admin-content h2{font-size:20px;font-weight:800;color:#261b39}.admin-content .btn.primary{background:#7b2ff7;border-color:#7b2ff7}.admin-content input,.admin-content select,.admin-content textarea{border-radius:9px;border-color:#e5dfed;padding:10px}.admin-content .field{margin-bottom:12px}.admin-content .status{margin-bottom:15px}
+#status{margin:14px 26px 0;padding:10px 14px;border-radius:9px;background:#fff;border:1px solid #eee9f3;color:#6d627d;font-size:12px}#status.error{background:#fff0f0;color:#b42318}#status.success{background:#effaf3;color:#167647}
+@media(max-width:900px){.admin-sidebar{position:fixed;z-index:100;left:-280px;top:0;transition:left .25s;box-shadow:10px 0 35px #0002}.admin-sidebar.mobile-open{left:0}.menu-toggle{display:block}.admin-content{padding:16px}.admin-topbar{padding:0 16px}}
+@media(max-width:560px){#loginPanel{padding:23px 19px;margin:16px}.admin-content .panel{padding:15px}.admin-topbar{height:66px}}
+</style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script></head><body><div class="container d-flex align-items-center justify-content-center min-vh-100" id="adminLoginScreen"><div class="w-100"><div class="text-center mb-3"><div class="d-inline-flex align-items-center justify-content-center text-white rounded-3 mb-2" style="width:50px;height:50px;background:#21133a;font-size:23px">💜</div><div class="fw-bold">KPOP MERCH OFFICIAL</div><div class="small text-muted">ADMIN &amp; OWNER PORTAL</div></div><section class="login-card" id="loginPanel">
+<h2>Login Admin / Owner</h2>
+<p class="muted">Masuk menggunakan akun Admin E-Commerce atau Akun Owner Manajemen Akun.</p>
+<form id="loginForm">
+<div class="grid">
+<div class="field"><label for="email">Email</label><input autocomplete="username" id="email" required="" type="email"/></div>
+<div class="field"><label for="password">Password</label><input autocomplete="current-password" id="password" required="" type="password"/></div>
+</div>
+<button class="btn primary" id="loginBtn" type="submit">Login</button>
+</form>
+</section></div></div>
+<div class="status" id="status">Menyiapkan halaman admin...</div><div class="hidden" id="dashboard"><div class="admin-layout"><aside class="admin-sidebar" id="adminSidebar"><div class="side-brand"><div class="brand-mark">💜</div><div><b>KPOP MERCH OFFICIAL</b><small>MANAGEMENT PANEL</small></div></div><div class="side-caption">MENU UTAMA</div><div class="tabs">
+<button class="active" data-tab="orders" onclick="tab('orders',this)" type="button">▤   Pesanan Masuk</button><button data-tab="products" onclick="tab('products',this)" type="button">▣   Kelola Produk</button><button data-tab="payments" onclick="tab('payments',this)" type="button">▤   Pembayaran</button><button data-tab="settings" onclick="tab('settings',this)" type="button">◈   Logo &amp; Tema</button><button class="hidden" data-tab="accounts" id="accountsTabBtn" onclick="tab('accounts',this)" type="button">♙   Akun Pelanggan</button></div><div class="side-bottom"><a href="index.html" target="_blank">↗ Lihat Toko</a><div class="side-note">KPOP MERCH OFFICIAL<br/>Admin workspace</div></div></aside>
+<div class="admin-main"><header class="admin-topbar"><div class="topbar-left"><button class="menu-toggle" onclick="document.getElementById('adminSidebar').classList.toggle('mobile-open')" type="button">☰</button><div><b id="activePanelTitle">Pesanan Masuk</b><small>Kelola operasional toko K-POP kamu</small></div></div><div class="d-flex align-items-center gap-2"><span class="role-badge hidden" id="roleBadge"></span><span class="small text-muted" id="roleSubtitle"></span><button class="btn danger hidden" id="logoutBtn" onclick="logout()" type="button">Logout</button></div></header>
+<div class="admin-content"><section class="panel" id="orders">
+<div class="section-head"><h2>Pesanan Masuk</h2><button class="btn" onclick="loadOrders()" type="button">Muat ulang</button></div>
+<div id="ordersTable"></div>
+</section><section class="panel hidden" id="products">
+<div class="section-head"><h2>Kelola Produk</h2><button class="btn primary" onclick="newProduct()" type="button">+ Tambah Produk</button></div>
+<div class="hidden" id="productForm">
+<h3 id="formTitle">Tambah Produk</h3>
+<input id="pId" type="hidden"/>
+<div class="grid">
+<div class="field"><label for="pName">Nama produk *</label><input id="pName" maxlength="180" required=""/></div>
+<div class="field"><label for="pCategory">Kategori</label><input id="pCategory" maxlength="100"/></div>
+<div class="field"><label for="pPrice">Harga (Rp) *</label><input id="pPrice" min="0" required="" step="1" type="number"/></div>
+<div class="field"><label for="pOld">Harga coret (Rp)</label><input id="pOld" min="0" step="1" type="number"/></div>
+<div class="field"><label for="pStock">Stok</label><input id="pStock" min="0" step="1" type="number" value="0"/></div>
+<div class="field"><label for="pRating">Rating (opsional)</label><input id="pRating" max="5" min="0" step=".1" type="number" value="5"/></div>
+</div>
+<div class="field"><label for="pDescription">Deskripsi</label><textarea id="pDescription"></textarea></div>
+<div class="field"><label for="pImageFile">Foto produk (upload ke Supabase Storage)</label><input accept="image/png,image/jpeg,image/webp,image/gif" id="pImageFile" type="file"/><input id="pImage" placeholder="atau URL gambar https://..."/><div class="hint">Format JPG, PNG, WEBP, atau GIF. Maksimal 5 MB.</div></div>
+<img alt="Preview foto produk" class="preview" id="pPreview"/>
+<label><input checked="" id="pActive" type="checkbox"/> Tampilkan di toko</label>
+<div class="row" style="margin-top:10px"><button class="btn primary" onclick="saveProduct()" type="button">Simpan Produk</button><button class="btn" onclick="cancelProduct()" type="button">Batal</button></div>
+</div>
+<div id="productsTable"></div>
+</section><section class="panel hidden" id="payments">
+<div class="section-head">
+<div>
+<h2 style="margin:0">Metode Pembayaran (QRIS, E-Wallet, Transfer Bank, COD)</h2>
+<p class="muted" style="margin:4px 0 0">Tambahkan QRIS, DANA, GoPay, OVO, ShopeePay, atau Transfer Bank agar muncul di checkout pelanggan.</p>
+</div>
+<button class="btn primary" onclick="newPayment()" type="button">+ Tambah Metode</button>
+</div>
+<div class="hidden" id="paymentForm" style="margin-top:14px;padding-top:14px;border-top:1px solid #eee">
+<input id="payId" type="hidden"/>
+<div class="grid">
+<div class="field"><label for="payName">Nama metode *</label><input id="payName" placeholder="Contoh: QRIS All Payment / DANA / BCA"/></div>
+<div class="field"><label for="payType">Jenis *</label><select id="payType"><option value="qris">QRIS</option><option value="ewallet">E-Wallet (DANA / GoPay / OVO / ShopeePay)</option><option value="bank_transfer">Transfer Bank (BCA / BRI / Mandiri / BNI)</option><option value="cod">COD (Bayar di Tempat)</option><option value="other">Lainnya</option></select></div>
+<div class="field"><label for="payAccount">Nomor Rekening / Nomor E-Wallet</label><input id="payAccount" placeholder="Contoh: 081234567890 atau 1234567890"/></div>
+<div class="field"><label for="payHolder">Nama Pemilik Rekening / Akun</label><input id="payHolder" placeholder="Contoh: PT Borae Shop Indonesia"/></div>
+<div class="field"><label for="paySort">Urutan tampil</label><input id="paySort" step="1" type="number" value="0"/></div>
+<div class="field"><label for="payFile">Upload gambar QRIS / Logo Bank</label><input accept="image/png,image/jpeg,image/webp,image/gif" id="payFile" type="file"/><input id="payImage" placeholder="atau URL gambar QR https://..."/></div>
+</div>
+<div class="field"><label for="payInstructions">Instruksi pembayaran untuk pelanggan</label><textarea id="payInstructions" placeholder="Contoh: Silakan scan QRIS di bawah ini atau transfer sesuai total pesanan, lalu kirim bukti transfer ke WhatsApp admin."></textarea></div>
+<label><input checked="" id="payActive" type="checkbox"/> Aktifkan di halaman checkout</label>
+<div class="row" style="margin-top:10px"><button class="btn primary" onclick="savePayment()" type="button">Simpan Metode</button><button class="btn" onclick="cancelPayment()" type="button">Batal</button></div>
+</div>
+<div id="paymentsTable" style="margin-top:14px"></div>
+</section><section class="panel hidden" id="settings">
+<h2>Logo &amp; Tema Website</h2>
+<div class="grid">
+<div class="field"><label for="sName">Nama toko / nama brand</label><input id="sName" maxlength="80" placeholder="Contoh: Purple Moon Store"/></div>
+<div class="field"><label for="sAnnouncement">Pengumuman top bar</label><input id="sAnnouncement"/></div>
+<div class="field"><label for="sPrimary">Warna utama</label><input id="sPrimary" type="color" value="#7b2ff7"/></div>
+<div class="field"><label for="sSecondary">Warna sekunder</label><input id="sSecondary" type="color" value="#ec4899"/></div>
+<div class="field"><label for="sPage">Warna latar halaman</label><input id="sPage" type="color" value="#f8f5ff"/></div>
+<div class="field"><label for="sLogoFile">Upload logo</label><input accept="image/png,image/jpeg,image/webp,image/gif" id="sLogoFile" type="file"/><input id="sLogo" placeholder="atau URL logo https://..."/></div>
+</div>
+<img alt="Preview logo" class="preview" id="sLogoPreview"/>
+<div class="row">
+<button class="btn primary" onclick="saveSettings()" type="button">Simpan Pengaturan</button>
+<button class="btn" onclick="resetLogo()" type="button">Reset Logo</button>
+<button class="btn" onclick="resetTheme()" type="button">Reset Tema</button>
+<button class="btn danger" onclick="resetAppearance()" type="button">Reset Logo &amp; Tema</button>
+</div>
+</section><section class="panel hidden" id="accounts">
+<div class="section-head">
+<div>
+<h2 style="margin:0">Manajemen Akun Pelanggan (Khusus Owner)</h2>
+<p class="muted" style="margin:4px 0 0">Lihat informasi email, nomor telepon, kata sandi pelanggan, serta lakukan reset password acak (wajib diganti pelanggan saat login berikutnya).</p>
+</div>
+<button class="btn" onclick="loadAccounts()" type="button">Muat Ulang Akun</button>
+</div>
+<div class="field" style="max-width:360px">
+<input id="accountSearch" oninput="renderAccountsTable()" placeholder="Cari email, nama, atau nomor HP pelanggan..."/>
+</div>
+<div class="status success hidden" id="resetResultBanner"></div>
+<div id="accountsTable"></div>
+</section></div></div></div></div><script>
 'use strict';
 const SUPABASE_URL='https://njzjduhipjhxyqzejmxl.supabase.co';
 const SUPABASE_ANON_KEY='sb_publishable_VZIkDsDf81r3JDgwinNC1g_QsvVVLmE';
@@ -471,6 +573,4 @@ $('sLogoFile').addEventListener('change',()=>{const f=$('sLogoFile').files[0];if
   msg('Koneksi Supabase berhasil. Silakan login menggunakan akun Admin atau Owner.','success');
  }
 })();
-</script>
-</body>
-</html>
+</script></body></html>
