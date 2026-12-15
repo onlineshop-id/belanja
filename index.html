@@ -34,7 +34,26 @@ Ship Every Day</p><button class="hero-btn" onclick="scrollToProducts()">Belanja 
 <div class="features"><div class="feat"><i class="fa-solid fa-truck-fast"></i><b>Pengiriman Cepat</b><span>Pengiriman ke seluruh Indonesia</span></div><div class="feat"><i class="fa-solid fa-shield-halved"></i><b>Pembayaran Aman</b><span>Transaksi lebih nyaman</span></div><div class="feat"><i class="fa-solid fa-rotate-left"></i><b>Bantuan Pesanan</b><span>Hubungi layanan pelanggan</span></div><div class="feat"><i class="fa-solid fa-headset"></i><b>Layanan ARMY</b><span>Siap membantu kamu</span></div></div>
 <div class="overlay" id="overlay" onclick="closeAll()"></div><div class="drawer" id="cartDrawer"><h2>Keranjang Belanja <button class="close-btn" onclick="closeAll()">✕</button></h2><div id="cartList" style="margin-top:12px"></div><div style="margin-top:14px;background:#f8f5ff;padding:12px;border-radius:12px"><div style="display:flex;justify-content:space-between"><span>Subtotal</span><b id="subTotal">$0.00</b></div><div style="display:flex;justify-content:space-between;margin-top:6px"><span>Diskon</span><b id="discountAmt" style="color:green">-$0.00</b></div><div style="display:flex;justify-content:space-between;margin-top:6px"><span>Ongkos Kirim</span><b id="shipCost">$0.00</b></div><hr style="margin:10px 0"><div style="display:flex;justify-content:space-between;font-size:18px"><b>Total</b><b id="grandTotal" style="color:var(--primary)">$0.00</b></div><input id="promoInput" class="input" placeholder="Kode promo: BORAHAE10"><button onclick="applyPromo()" style="width:100%;padding:10px;border-radius:10px;border:1px solid var(--primary);background:#fff;color:var(--primary);font-weight:700">Gunakan Promo</button><p id="shipBar" style="font-size:13px;margin-top:8px"></p></div><button class="checkout-btn" onclick="openCheckout()">Lanjut ke Checkout 💜</button><button onclick="closeAll()" style="width:100%;margin-top:8px;padding:10px;border:0;background:#eee;border-radius:10px">Lanjut Belanja</button></div>
 <div class="modal" id="productModal"><div class="modal-box"><img id="mImg" alt=""><div class="modal-info"><button class="close-btn" onclick="closeAll()">✕</button><span class="tag" id="mCat"></span><h2 id="mName" style="margin:10px 0 6px"></h2><div class="stars" id="mStars"></div><p id="mDesc" style="color:#666;margin:10px 0;line-height:1.6"></p><div class="price-row"><span class="price" id="mPrice"></span><span class="old" id="mOld"></span><span class="discount" id="mDisc"></span></div><p class="stock" id="mStock"></p><label style="font-size:13px;font-weight:700">Jumlah</label><div class="qty"><button onclick="mQtyChange(-1)">-</button><b id="mQty">1</b><button onclick="mQtyChange(1)">+</button></div><button class="checkout-btn" onclick="addFromModal()">Tambah ke Keranjang - <span id="mTotal"></span></button><button onclick="toggleWish(currentId);openProduct(currentId)" style="width:100%;margin-top:8px;padding:12px;border-radius:10px;border:1px solid #eee;background:#fff">❤️ Tambahkan ke Favorit</button></div></div></div>
-<div class="modal" id="checkoutModal"><div class="modal-box" style="grid-template-columns:1fr;max-width:520px"><div class="modal-info"><button class="close-btn" onclick="closeAll()">✕</button><h2>Checkout 💜</h2><p style="color:#666;font-size:13px">Total pembayaran: <b id="checkoutTotal" style="color:var(--primary)"></b></p><input class="input" id="cName" placeholder="Nama Lengkap *"><input class="input" id="cEmail" type="email" placeholder="Email *"><input class="input" id="cPhone" placeholder="Nomor HP / WhatsApp"><input class="input" id="cAddress" placeholder="Alamat Lengkap *"><div style="display:flex;gap:8px"><input class="input" id="cCity" placeholder="Kota / Kabupaten *"><input class="input" id="cPostal" placeholder="Kode Pos"></div><label style="font-size:13px;font-weight:700;display:block;margin-top:8px">Metode Pembayaran</label><div id="paymentChoices"></div><button class="checkout-btn" id="placeOrderBtn" onclick="placeOrder()">Buat Pesanan →</button></div></div></div>
+<div class="modal" id="checkoutModal"><div class="modal-box" style="grid-template-columns:1fr;max-width:520px"><div class="modal-info"><button class="close-btn" onclick="closeAll()">✕</button>
+ <div id="checkoutStep1">
+  <p style="color:var(--primary);font-size:12px;font-weight:800;margin-bottom:6px">LANGKAH 1 DARI 2 • DATA PELANGGAN</p><h2>Checkout 💜</h2>
+  <p style="color:#666;font-size:13px;margin:6px 0 12px">Total pembayaran: <b id="checkoutTotal" style="color:var(--primary)"></b></p>
+  <input class="input" id="cName" placeholder="Nama Lengkap *" autocomplete="name">
+  <input class="input" id="cEmail" type="email" placeholder="Email *" autocomplete="email">
+  <input class="input" id="cPhone" placeholder="Nomor HP / WhatsApp" autocomplete="tel">
+  <input class="input" id="cAddress" placeholder="Alamat Lengkap *" autocomplete="street-address">
+  <div style="display:flex;gap:8px"><input class="input" id="cCity" placeholder="Kota / Kabupaten *"><input class="input" id="cPostal" placeholder="Kode Pos"></div>
+  <button class="checkout-btn" id="continuePaymentBtn" onclick="continueToPayment()">Lanjutkan Pembayaran →</button>
+ </div>
+ <div id="checkoutStep2" class="hidden">
+  <p style="color:var(--primary);font-size:12px;font-weight:800;margin-bottom:6px">LANGKAH 2 DARI 2 • METODE PEMBAYARAN</p><h2>Pilih Pembayaran 💳</h2>
+  <p style="color:#666;font-size:13px;margin:6px 0 12px">Total pembayaran: <b id="checkoutTotalStep2" style="color:var(--primary)"></b></p>
+  <div id="paymentChoices"></div>
+  <button class="checkout-btn" id="placeOrderBtn" onclick="placeOrder()">Sudah Bayar — Buat Pesanan 💜</button>
+  <button type="button" onclick="backToCustomerData()" style="width:100%;margin-top:8px;padding:12px;border:1px solid #ddd;background:#fff;border-radius:10px;font-weight:700">← Kembali ke Data Pelanggan</button>
+  <p style="font-size:11px;color:#777;text-align:center;margin-top:10px">Pesanan akan disimpan satu kali setelah kamu menekan tombol di atas.</p>
+ </div>
+</div></div></div>
 <div class="modal" id="successModal"><div class="modal-box" style="grid-template-columns:1fr;max-width:480px"><div class="success"><i class="fa-solid fa-circle-check"></i><h2 style="margin:12px 0 6px">Pesanan Diterima! Borahae 💜</h2><p style="color:#666">Order ID: <b id="orderId"></b><br>Tim kami akan menghubungi kamu untuk konfirmasi pembayaran.</p><button class="checkout-btn" onclick="closeAll()">Lanjut Belanja</button></div></div></div>
 <div class="modal" id="loginModal"><div class="modal-box" style="grid-template-columns:1fr;max-width:420px"><div class="modal-info"><button class="close-btn" onclick="closeAll()">✕</button><h2>Selamat Datang, ARMY 💜</h2><p style="color:#666;font-size:13px;margin:6px 0">Masuk untuk melihat pesanan dan favorit</p><input class="input" id="loginEmail" type="email" placeholder="Email"><input class="input" id="loginPassword" type="password" placeholder="Password"><button class="checkout-btn" id="loginSubmitBtn" onclick="customerMasuk()">Masuk</button><p style="text-align:center;font-size:13px;margin-top:10px">Belum punya akun? <a href="#" onclick="openSignup();return false" style="color:var(--primary);font-weight:bold">Daftar</a></p></div></div></div>
 <div class="modal" id="signupModal"><div class="modal-box" style="grid-template-columns:1fr;max-width:460px"><div class="modal-info"><button class="close-btn" onclick="closeAll()">✕</button><h2>Buat Akun 💜</h2><p style="color:#666;font-size:13px;margin:6px 0 12px">Isi data berikut untuk membuat akun dan melihat pesanan kamu.</p><input class="input" id="signupName" type="text" placeholder="Nama Lengkap *" autocomplete="name"><input class="input" id="signupEmail" type="email" placeholder="Email *" autocomplete="email"><input class="input" id="signupPhone" type="tel" placeholder="Nomor HP / WhatsApp *" autocomplete="tel"><input class="input" id="signupPassword" type="password" placeholder="Password (minimal 6 karakter) *" autocomplete="new-password"><input class="input" id="signupPasswordConfirm" type="password" placeholder="Ulangi Password *" autocomplete="new-password"><button class="checkout-btn" id="signupBtn" onclick="customerSignup()">Buat Akun</button><p style="text-align:center;font-size:13px;margin-top:12px">Sudah punya akun? <a href="#" onclick="openMasuk();return false" style="color:var(--primary);font-weight:bold">Masuk</a></p></div></div></div>
@@ -55,6 +74,7 @@ const demoProducts=[
 {id:'demo-6',name:'BT21 Tata Plushie 30cm',category:'Plush',price:32.99,old_price:42,rating:5,reviews:980,stock:9,image_url:'https://images.unsplash.com/photo-1559454403-b8fb88521f11?w=800',description:'Soft plush collectible.'}
 ];
 let products=[],payments=[],cart=JSON.parse(localStorage.getItem('borae_cart')||'{}'),wishlist=JSON.parse(localStorage.getItem('borae_wish')||'[]'),activeCat='All',currentId=null,modalQty=1,promoApplied=false,storeName='BORAE SHOP';
+let checkoutStep=1, orderSubmitting=false;
 const USD_TO_IDR=18300;
 const priceIDR=n=>{const v=Number(n||0);return Math.round(Math.abs(v)>0&&Math.abs(v)<1000?v*USD_TO_IDR:v)};
 const money=n=>'Rp'+Math.round(Number(n||0)).toLocaleString('id-ID');
@@ -170,6 +190,9 @@ function renderPaymentChoices(){
 async function openCheckout(){
  if(!Object.keys(cart).length)return alert('Keranjang masih kosong');
  closeAll();
+ checkoutStep=1;
+ document.getElementById('checkoutStep1').classList.remove('hidden');
+ document.getElementById('checkoutStep2').classList.add('hidden');
  await loadPayments();
  if(db){
   const {data:{session}}=await db.auth.getSession();
@@ -182,6 +205,29 @@ async function openCheckout(){
  }
  document.getElementById('checkoutModal').classList.add('show');
  updateCart();
+}
+
+function continueToPayment(){
+ const n=document.getElementById('cName').value.trim();
+ const e=document.getElementById('cEmail').value.trim();
+ const a=document.getElementById('cAddress').value.trim();
+ const city=document.getElementById('cCity').value.trim();
+ if(!n||!e||!a||!city)return alert('Mohon lengkapi Nama, Email, Alamat, dan Kota/Kabupaten.');
+ if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(e))return alert('Format email belum valid.');
+ if(!Object.keys(cart).length)return alert('Keranjang kosong. Silakan pilih produk kembali.');
+ if(!(payments||[]).some(p=>isAllowedPaymentType(p.type)))return alert('Metode pembayaran belum tersedia. Silakan hubungi admin.');
+ checkoutStep=2;
+ document.getElementById('checkoutStep1').classList.add('hidden');
+ document.getElementById('checkoutStep2').classList.remove('hidden');
+ document.getElementById('checkoutTotalStep2').textContent=money(calcTotals().total);
+ renderPaymentChoices();
+}
+
+function backToCustomerData(){
+ if(orderSubmitting)return;
+ checkoutStep=1;
+ document.getElementById('checkoutStep2').classList.add('hidden');
+ document.getElementById('checkoutStep1').classList.remove('hidden');
 }
 
 function openMasuk(){closeAll();document.getElementById('loginModal').classList.add('show')}
@@ -348,94 +394,83 @@ async function customerSignup(){
 }
 
 async function placeOrder() {
-  const n = document.getElementById('cName').value.trim();
-  const e = document.getElementById('cEmail').value.trim();
-  const phone = document.getElementById('cPhone').value.trim();
-  const a = document.getElementById('cAddress').value.trim();
-  const city = document.getElementById('cCity').value.trim();
-  const postal = document.getElementById('cPostal').value.trim();
-  const selected = document.querySelector('input[name="payment"]:checked');
-  const method = selected?.value;
-  const selectedPayment = (payments||[]).find(p=>String(p.id)===String(method));
+ if(checkoutStep!==2)return continueToPayment();
+ if(orderSubmitting)return;
+ const n = document.getElementById('cName').value.trim();
+ const e = document.getElementById('cEmail').value.trim();
+ const phone = document.getElementById('cPhone').value.trim();
+ const a = document.getElementById('cAddress').value.trim();
+ const city = document.getElementById('cCity').value.trim();
+ const postal = document.getElementById('cPostal').value.trim();
+ const selected = document.querySelector('input[name="payment"]:checked');
+ const method = selected?.value;
+ const selectedPayment = (payments||[]).find(p=>String(p.id)===String(method));
 
-  if (!selectedPayment || !isAllowedPaymentType(selectedPayment.type)) {
-    return alert('Metode pembayaran tidak valid. Pilih QRIS, E-Wallet, atau Transfer Bank.');
+ if (!selectedPayment || !isAllowedPaymentType(selectedPayment.type)) {
+  return alert('Metode pembayaran tidak valid. Pilih QRIS, E-Wallet, atau Transfer Bank.');
+ }
+ if (!n || !e || !a || !city) return alert('Mohon lengkapi data pelanggan terlebih dahulu.');
+ if (!db) return alert('Koneksi database belum tersedia. Pesanan belum disimpan.');
+
+ const t = calcTotals();
+ const items = Object.entries(cart).map(([id, qty]) => {
+  const p = byId(id);
+  return p ? {product_id:id,name:p.name,unit_price:priceIDR(p.price),quantity:qty} : null;
+ }).filter(Boolean);
+ if(!items.length)return alert('Produk dalam keranjang tidak ditemukan. Silakan muat ulang toko.');
+
+ const orderId = 'BR-' + String(Date.now()).slice(-8);
+ let finalOrderId = orderId;
+ const btn = document.getElementById('placeOrderBtn');
+ orderSubmitting=true;
+ btn.disabled=true;
+ btn.textContent='Menyimpan pesanan...';
+
+ try {
+  const isUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(method);
+  const { data: rpcOrder, error: rpcErr } = await db.rpc('create_guest_order', {
+   p_order_number:orderId,
+   p_customer_name:n,
+   p_email:e,
+   p_phone:phone,
+   p_address:a,
+   p_city:city,
+   p_postal_code:postal,
+   p_items:items,
+   p_subtotal:t.sub,
+   p_discount:t.disc,
+   p_shipping:t.ship,
+   p_total:t.total,
+   p_payment_method_id:isUuid?method:null
+  });
+
+  if (rpcErr) {
+   const { error: insErr } = await db.from('orders').insert({
+    order_number:orderId,
+    customer_name:n,
+    email:e,
+    phone:phone,
+    address:a,
+    city:city,
+    postal_code:postal,
+    items:items,
+    subtotal:t.sub,
+    discount:t.disc,
+    shipping:t.ship,
+    total:t.total,
+    payment_method_id:isUuid?method:null,
+    payment_status:'pending',
+    status:'new'
+   });
+   if (insErr) throw insErr;
+  } else if (rpcOrder) {
+   finalOrderId = rpcOrder;
   }
 
-  if (!n || !e || !a || !city || !method) {
-    return alert('Mohon lengkapi data pesanan terlebih dahulu.');
-  }
-
-  const t = calcTotals();
-  const items = Object.entries(cart).map(([id, qty]) => {
-    const p = byId(id);
-    return p ? {
-      product_id: id,
-      name: p.name,
-      unit_price: priceIDR(p.price),
-      quantity: qty
-    } : null;
-  }).filter(Boolean);
-
-  const orderId = 'BR-' + String(Date.now()).slice(-8);
-  let finalOrderId = orderId;
-  const btn = document.getElementById('placeOrderBtn');
-  btn.disabled = true; btn.textContent = 'Memproses pesanan...';
-
-  try {
-    if (db) {
-      const isUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(method);
-      const { data: rpcOrder, error: rpcErr } = await db.rpc('create_guest_order', {
-        p_order_number: orderId,
-        p_customer_name: n,
-        p_email: e,
-        p_phone: phone,
-        p_address: a,
-        p_city: city,
-        p_postal_code: postal,
-        p_items: items,
-        p_subtotal: t.sub,
-        p_discount: t.disc,
-        p_shipping: t.ship,
-        p_total: t.total,
-        p_payment_method_id: isUuid ? method : null
-      });
-
-      if (rpcErr) {
-        const { error: insErr } = await db.from('orders').insert({
-          order_number: orderId,
-          customer_name: n,
-          email: e,
-          phone: phone,
-          address: a,
-          city: city,
-          postal_code: postal,
-          items: items,
-          subtotal: t.sub,
-          discount: t.disc,
-          shipping: t.ship,
-          total: t.total,
-          payment_method_id: isUuid ? method : null,
-          payment_status: 'pending',
-          status: 'new'
-        });
-        if (insErr) throw insErr;
-      } else if (rpcOrder) {
-        finalOrderId = rpcOrder;
-      }
-    } else {
-      return alert('Koneksi database belum tersedia. Pesanan belum disimpan.');
-    }
-
-    const paymentObj = payments.find(p => String(p.id) === String(method));
-    const paymentName = paymentObj ? paymentObj.name : selected.closest('.payment-choice').querySelector('b').textContent.trim();
-    const paymentDetail = paymentObj?.account_number ? ` (${paymentObj.account_number}${paymentObj.account_holder ? ' a.n. ' + paymentObj.account_holder : ''})` : '';
-
-    const productList = items.map((item, i) =>
-      `${i + 1}. ${item.name} x${item.quantity} = ${money(item.unit_price * item.quantity)}`
-    ).join('\n');
-
-    const message = `
+  const paymentName = selectedPayment.name || 'Metode pembayaran';
+  const paymentDetail = selectedPayment.account_number ? ` (${selectedPayment.account_number}${selectedPayment.account_holder ? ' a.n. '+selectedPayment.account_holder : ''})` : '';
+  const productList = items.map((item,i)=>`${i+1}. ${item.name} x${item.quantity} = ${money(item.unit_price*item.quantity)}`).join('\\n');
+  const message = `
 💜 PESANAN BARU ${storeName}
 
 Nomor Pesanan: ${finalOrderId}
@@ -457,26 +492,26 @@ Ongkir: ${money(t.ship)}
 TOTAL: ${money(t.total)}
 
 Metode Pembayaran: ${paymentName}${paymentDetail}
-Status: Menunggu Pembayaran
+Status: Menunggu Verifikasi Pembayaran
 
 Mohon konfirmasi pesanan saya. Terima kasih 💜
-    `.trim();
+  `.trim();
 
-    cart = {};
-    save();
-    updateCart();
-
-    const adminNumber = '6285134839234';
-    const whatsappURL = 'https://wa.me/' + adminNumber +
-      '?text=' + encodeURIComponent(message);
-
-    window.location.href = whatsappURL;
-  } catch (error) {
-    console.error(error);
-    alert('Gagal menyimpan pesanan: ' + (error.message || 'Terjadi kesalahan'));
-  } finally {
-    btn.disabled = false; btn.textContent = 'Buat Pesanan →';
-  }
+  cart={};
+  save();
+  updateCart();
+  document.getElementById('checkoutModal').classList.remove('show');
+  document.getElementById('orderId') && (document.getElementById('orderId').textContent=finalOrderId);
+  const adminNumber='6285134839234';
+  window.location.href='https://wa.me/'+adminNumber+'?text='+encodeURIComponent(message);
+ } catch(error) {
+  console.error(error);
+  alert('Gagal menyimpan pesanan: '+(error.message||'Terjadi kesalahan'));
+ } finally {
+  orderSubmitting=false;
+  btn.disabled=false;
+  btn.textContent='Sudah Bayar — Buat Pesanan 💜';
+ }
 }
 
 function closeAll(){
