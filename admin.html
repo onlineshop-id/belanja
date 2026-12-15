@@ -285,6 +285,8 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:#f7f5fb;color:#282039
 const SUPABASE_URL='https://njzjduhipjhxyqzejmxl.supabase.co';
 const SUPABASE_ANON_KEY='sb_publishable_VZIkDsDf81r3JDgwinNC1g_QsvVVLmE';
 const OWNER_UID='c4bf7d8f-3530-4c9e-ae76-1970cfbe3a30';
+const ADMIN_UID='da07ad43-251d-4970-b420-027caaec5515';
+// Hak akses ditentukan berdasarkan UID Supabase, bukan email yang bisa berubah.
 
 let sb=null,sdkPromise=null,currentUser=null,currentRole=null,settings=null,allAccounts=[];
 const $=id=>document.getElementById(id);
@@ -362,6 +364,7 @@ async function checkAdmin(){
 
   let role=data?.role;
   if(currentUser.id===OWNER_UID)role='owner';
+  else if(currentUser.id===ADMIN_UID)role='admin';
 
   if(!role || (role!=='admin' && role!=='owner')){
    await sb.auth.signOut();
