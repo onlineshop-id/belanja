@@ -2,9 +2,43 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BORAE SHOP | Admin & Owner</title>
+<title>BORAE SHOP — Admin & Owner Dashboard</title>
 <style>
 :root{--primary:#7b2ff7;--secondary:#ec4899;--page:#f5f6fa}*{box-sizing:border-box;font-family:Arial,sans-serif}body{margin:0;background:var(--page);color:#222}.wrap{max-width:1150px;margin:auto;padding:24px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.panel{background:#fff;padding:20px;border-radius:14px;margin:16px 0;box-shadow:0 3px 14px #0000000a}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.tabs button,.btn{border:0;padding:10px 14px;border-radius:9px;background:#222;color:#fff;cursor:pointer;font-weight:bold}.tabs button.active,.primary{background:var(--primary)}.danger{background:#dc2626}.warning{background:#d97706}.btn:disabled{opacity:.55;cursor:not-allowed}.muted{color:#666;font-size:13px}.field{margin:10px 0}.field label{display:block;font-size:13px;font-weight:bold;margin-bottom:5px}.field input,.field textarea,.field select,.table select{width:100%;padding:11px;border:1px solid #ddd;border-radius:8px;background:#fff}.field textarea{min-height:80px;resize:vertical}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}.table{width:100%;border-collapse:collapse}.table th,.table td{text-align:left;padding:10px;border-bottom:1px solid #eee;font-size:13px;vertical-align:middle}.table img{width:48px;height:48px;object-fit:cover;border-radius:7px}.hidden{display:none!important}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.status{padding:11px 13px;background:#f1eaff;border-radius:8px;margin:10px 0;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}.status.error{background:#fff0f0;color:#991b1b}.status.success{background:#ecfdf3;color:#166534}.preview{max-width:140px;max-height:90px;object-fit:contain;display:block;margin:8px 0}.table-wrap{width:100%;overflow-x:auto}.hint{font-size:12px;color:#777;margin-top:5px}.actions{display:flex;gap:6px;flex-wrap:wrap}.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.role-badge{display:inline-block;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:bold;background:#f1eaff;color:var(--primary);margin-left:8px}.role-badge.owner{background:#fef3c7;color:#b45309}.pwd-pill{font-family:monospace;background:#f3f4f6;padding:4px 8px;border-radius:6px;font-size:13px;display:inline-block;margin-right:6px}@media(max-width:600px){.wrap{padding:12px}.panel{padding:14px}.table{min-width:680px}}
+
+/* Borae Shop dashboard — sidebar framework */
+:root{--primary:#6d28d9;--secondary:#ec4899;--page:#f5f6fa;--ink:#1e293b;--sidebar:260px}
+*{font-family:'Plus Jakarta Sans',Arial,sans-serif}
+body{margin:0;background:#f5f6fa;color:var(--ink);overflow-x:hidden}
+.wrap{max-width:none;margin:0;padding:0}
+.wrap>.top{padding:17px 24px;background:#fff;border-bottom:1px solid #e5e7eb;position:relative;z-index:2}
+.wrap>.top h1{font-size:19px;font-weight:800;letter-spacing:-.4px;color:#1e293b}
+#roleSubtitle{display:none!important}
+#status{margin:14px 24px 0;border-radius:10px}
+#dashboard{margin:0;min-height:calc(100vh - 90px)}
+.admin-layout{display:grid;grid-template-columns:var(--sidebar) minmax(0,1fr);min-height:calc(100vh - 90px)}
+.admin-sidebar{background:#17132a;color:#fff;min-height:calc(100vh - 90px);padding:22px 16px;display:flex;flex-direction:column;position:sticky;top:0;height:calc(100vh - 0px);z-index:10}
+.side-brand{display:flex;align-items:center;gap:11px;padding:4px 8px 26px;border-bottom:1px solid #ffffff1c}
+.brand-mark{width:39px;height:39px;border-radius:11px;background:#6d28d9;display:grid;place-items:center;font-size:20px}
+.side-brand b{display:block;font-size:14px;letter-spacing:.3px}.side-brand small{display:block;font-size:9px;letter-spacing:1.3px;color:#a99fc0;margin-top:3px}
+.side-caption{font-size:10px;font-weight:800;letter-spacing:1.3px;color:#8e84a8;margin:25px 9px 10px}
+.tabs{display:flex;flex-direction:column;gap:5px;margin:0;padding:0}
+.tabs button{width:100%;text-align:left;background:transparent;color:#c8c2d8;border:0;border-radius:9px;padding:12px 13px;font-size:13px;font-weight:600;display:flex;align-items:center;gap:11px}
+.tabs button span{width:19px;text-align:center;font-size:16px}.tabs button:hover{background:#ffffff12;color:#fff}.tabs button.active{background:#6d28d9;color:#fff;box-shadow:0 5px 14px #6d28d944}
+.side-bottom{margin-top:auto;padding-top:20px;border-top:1px solid #ffffff1c}.side-bottom>a{display:block;text-align:center;background:#ffffff12;color:#fff;padding:10px;border-radius:8px;font-size:12px;font-weight:700}.side-note{font-size:10px;line-height:1.7;color:#8e84a8;margin:16px 5px 0}
+.admin-main{min-width:0}.admin-topbar{height:72px;background:#fff;border-bottom:1px solid #e5e7eb;display:flex;align-items:center;justify-content:space-between;padding:0 26px;position:sticky;top:0;z-index:5}
+.topbar-left{display:flex;align-items:center;gap:13px}.topbar-left b{display:block;font-size:15px}.topbar-left small{display:block;color:#94a3b8;font-size:11px;margin-top:3px}.topbar-actions{display:flex;align-items:center;gap:10px}.menu-toggle{display:none;border:1px solid #e5e7eb;background:#fff;border-radius:8px;padding:7px 10px}
+.admin-content{padding:24px;max-width:1600px;margin:auto}.panel{background:#fff;padding:22px;border-radius:14px;margin:0 0 20px;box-shadow:0 3px 14px #0f172a08;border:1px solid #edf0f5}
+.panel h2{font-size:18px;font-weight:800;letter-spacing:-.3px}.panel h3{font-size:15px;font-weight:700}
+.btn,.tabs button{transition:background .18s,transform .18s}.btn{border-radius:9px;padding:10px 15px;font-size:12px}.primary,.tabs button.active{background:var(--primary)}
+.field label{color:#475569}.field input,.field textarea,.field select,.table select{border:1px solid #dfe3eb;border-radius:8px;font-size:13px;padding:10px 12px}.field input:focus,.field textarea:focus,.field select:focus{outline:0;border-color:#8b5cf6;box-shadow:0 0 0 3px #8b5cf61a}
+.table-wrap{border:1px solid #edf0f5;border-radius:10px}.table{min-width:680px}.table th{background:#f8fafc;color:#475569;font-size:11px;text-transform:uppercase;letter-spacing:.4px}.table td{font-size:12px}.status{border:1px solid #e9d5ff;background:#faf5ff;color:#5b21b6}
+.role-badge{background:#f3e8ff;color:#6d28d9}.role-badge.owner{background:#fef3c7;color:#92400e}
+#loginPanel{max-width:470px;margin:7vh auto;padding:28px;border:1px solid #edf0f5;border-radius:18px;box-shadow:0 16px 45px #0f172a12}
+#loginPanel h2{font-size:21px}#loginPanel .btn{min-width:120px}
+@media(max-width:900px){.admin-layout{grid-template-columns:1fr}.admin-sidebar{position:fixed;top:0;left:0;width:260px;height:100vh;min-height:100vh;transform:translateX(-105%);transition:transform .25s;box-shadow:12px 0 35px #0002}.admin-sidebar.mobile-open{transform:translateX(0)}.menu-toggle{display:block}.admin-topbar{padding:0 16px}.admin-content{padding:15px}.topbar-actions #roleSubtitle{display:none!important}}
+@media(max-width:560px){.wrap>.top{padding:14px 16px}.wrap>.top h1{font-size:16px}.admin-topbar{height:64px}.topbar-actions{gap:5px}.topbar-actions .btn{padding:8px}.admin-content{padding:12px}.panel{padding:15px}.panel h2{font-size:16px}}
+
 </style>
 </head>
 <body>
@@ -31,16 +65,25 @@
  </section>
 
  <div id="dashboard" class="hidden">
-  <div class="tabs">
-   <button class="active" data-tab="products" type="button" onclick="tab('products',this)">Produk</button>
-   <button data-tab="settings" type="button" onclick="tab('settings',this)">Logo & Tema</button>
-   <button data-tab="payments" type="button" onclick="tab('payments',this)">Pembayaran (QRIS / Bank / E-Wallet)</button>
-   <button data-tab="orders" type="button" onclick="tab('orders',this)">Pesanan</button>
-   <button id="accountsTabBtn" class="hidden" data-tab="accounts" type="button" onclick="tab('accounts',this)">Manajemen Akun Pelanggan 🔒</button>
-  </div>
+  <div class="admin-layout">
+   <aside class="admin-sidebar" id="adminSidebar">
+    <div class="side-brand"><div class="brand-mark">💜</div><div><b>BORAE SHOP</b><small>MANAGEMENT PANEL</small></div></div>
+    <div class="side-caption">MENU UTAMA</div>
+    <div class="tabs">
+     <button class="active" data-tab="orders" type="button" onclick="tab('orders',this)"><span>▤</span> Pesanan Masuk</button>
+     <button data-tab="products" type="button" onclick="tab('products',this)"><span>▣</span> Kelola Produk</button>
+     <button data-tab="payments" type="button" onclick="tab('payments',this)"><span>▤</span> Pembayaran</button>
+     <button data-tab="settings" type="button" onclick="tab('settings',this)"><span>◈</span> Logo & Tema</button>
+     <button id="accountsTabBtn" class="hidden" data-tab="accounts" type="button" onclick="tab('accounts',this)"><span>♙</span> Akun Pelanggan</button>
+    </div>
+    <div class="side-bottom"><a href="index.html" target="_blank">↗ Lihat Toko</a><div class="side-note">KPOP MERCH OFFICIAL<br>Admin workspace</div></div>
+   </aside>
+   <div class="admin-main">
+    <header class="admin-topbar"><div class="topbar-left"><button type="button" class="menu-toggle" onclick="document.getElementById('adminSidebar').classList.toggle('mobile-open')">☰</button><div><b id="activePanelTitle">Dashboard</b><small>Kelola operasional toko K-POP kamu</small></div></div><div class="topbar-actions"></div></header>
+    <div class="admin-content">
 
   <!-- TAB PRODUK -->
-  <section id="products" class="panel">
+  <section id="products" class="panel hidden">
    <div class="section-head"><h2>Kelola Produk</h2><button class="btn primary" type="button" onclick="newProduct()">+ Tambah Produk</button></div>
    <div id="productForm" class="hidden">
     <h3 id="formTitle">Tambah Produk</h3>
@@ -109,7 +152,7 @@
   </section>
 
   <!-- TAB PESANAN -->
-  <section id="orders" class="panel hidden">
+  <section id="orders" class="panel">
    <div class="section-head"><h2>Pesanan Masuk</h2><button class="btn" type="button" onclick="loadOrders()">Muat ulang</button></div>
    <div id="ordersTable"></div>
   </section>
@@ -129,6 +172,9 @@
    <div id="resetResultBanner" class="status success hidden"></div>
    <div id="accountsTable"></div>
   </section>
+    </div>
+   </div>
+  </div>
  </div>
 </main>
 
@@ -263,10 +309,12 @@ async function logout(){
 }
 
 function tab(id,btn){
- document.querySelectorAll('#dashboard>section').forEach(x=>x.classList.add('hidden'));
+ document.querySelectorAll('#dashboard .admin-content > section').forEach(x=>x.classList.add('hidden'));
  $(id).classList.remove('hidden');
  document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('active'));
  btn.classList.add('active');
+ const title=document.getElementById('activePanelTitle'); if(title) title.textContent=btn.textContent.trim();
+ document.getElementById('adminSidebar')?.classList.remove('mobile-open');
 }
 
 async function refreshDashboard(){

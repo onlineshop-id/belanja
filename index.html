@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8"><meta name="theme-color" content="#7b2ff7"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>KPOP MERCH OFFICIAL| Merchandise BTS untuk ARMY</title>
+<title>KPOP MERCH OFFICIAL — Your K-POP Happy Place</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
@@ -20,6 +20,46 @@ header{background:#fff;position:sticky;top:0;z-index:50;box-shadow:0 2px 12px #0
 .payment-choice{display:block;padding:14px;border:1px solid #e7ddfa;border-radius:12px;margin:10px 0;background:#fff;cursor:pointer;overflow:hidden}.payment-choice input{margin-right:7px;transform:scale(1.15)}.payment-choice img{display:block;width:100%;max-width:340px;max-height:420px;height:auto;object-fit:contain;object-position:center;margin:12px auto 4px;border-radius:10px;background:#fff}.payment-choice small{color:#777}.payment-choice:has(input:checked){border:2px solid var(--primary);background:#fbf8ff}.payment-choice .payment-instruction{font-size:13px;color:#555;margin:8px 0;line-height:1.5}.account-badge{background:#f1eaff;color:var(--primary);padding:8px 10px;border-radius:8px;font-size:13px;margin-top:8px;font-weight:700}@media(max-width:700px){.payment-choice{padding:12px}.payment-choice img{max-width:100%;max-height:460px}}
 .checkout-steps{display:flex;gap:10px;margin:18px 0 8px}.checkout-step{flex:1;display:flex;align-items:center;gap:8px;padding:10px;border-radius:10px;background:#f3f4f6;color:#777;font-size:13px;font-weight:700}.checkout-step span{width:25px;height:25px;border-radius:50%;display:grid;place-items:center;background:#ddd;color:#555;flex:none}.checkout-step.active{background:#f1eaff;color:var(--primary)}.checkout-step.active span{background:var(--primary);color:#fff}.stage-title{font-size:16px;margin:12px 0}.checkout-stage-actions{display:flex;gap:9px;align-items:center}.checkout-stage-actions .checkout-btn{margin-top:12px;flex:1}.checkout-back-btn{margin-top:12px;padding:13px 14px;border:1px solid #ddd;background:#fff;border-radius:12px;font-weight:700;color:#444}.payment-note{font-size:12px;color:#777;line-height:1.5;margin-top:10px}.hidden{display:none!important}@media(max-width:420px){.checkout-step{font-size:11px;padding:8px}.checkout-stage-actions{gap:6px}.checkout-back-btn{padding:12px 9px;font-size:13px}}
 @media(max-width:700px){.hero{flex-direction:column;text-align:center}.hero h1{font-size:28px}.features{grid-template-columns:repeat(2,1fr)}.modal-box{grid-template-columns:1fr}.nav{flex-wrap:wrap}.search-box{order:3;max-width:100%}}
+
+/* KPOP MERCH OFFICIAL — refreshed storefront framework */
+:root{--primary:#6d28d9;--secondary:#ec4899;--page:#f7f7fb;--ink:#1e293b;--surface:#fff;--line:#e5e7eb}
+*{font-family:'Plus Jakarta Sans','Segoe UI',Arial,sans-serif}
+body{background:var(--page);color:var(--ink);overflow-x:hidden}
+.topbar{background:#17132a;color:#fff;padding:9px 12px;font-size:.78rem;font-weight:700;letter-spacing:.35px}
+header{background:rgba(255,255,255,.97);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);box-shadow:0 2px 12px #0f172a0a}
+.nav{max-width:1240px;padding:13px 22px;gap:16px;flex-wrap:wrap}
+.logo{font-size:19px;letter-spacing:-.4px;white-space:nowrap;color:#17132a}
+.logo span,.logo i{color:var(--primary)}
+.search-box{background:#f1f5f9;border:1px solid #e2e8f0;border-radius:10px;max-width:440px;min-width:190px}
+.search-box input{padding:10px 14px;font-size:13px}
+.search-box button{padding:0 16px;background:var(--primary)}
+.nav-icons{gap:7px}.icon-btn{width:40px;height:40px;border-radius:11px;background:#fff;border-color:#e2e8f0;font-size:16px}
+.badge{background:var(--secondary)}
+.categories{max-width:1240px;padding:0 22px 12px;gap:8px}
+.categories button{padding:7px 15px;border:1px solid #e2e8f0;border-radius:9px;font-size:12px;font-weight:600;color:#475569}
+.categories button.active{background:var(--primary);border-color:var(--primary);color:#fff}
+.section{max-width:1240px;margin:22px auto;padding:0 22px}
+.hero{margin:12px auto 26px;padding:42px 38px;min-height:245px;border-radius:18px;background:linear-gradient(120deg,#21143e 0%,#4c1d95 58%,#7e22ce 100%);box-shadow:0 12px 28px #4c1d951c}
+.hero h1{font-size:clamp(27px,3.3vw,42px);font-weight:800;letter-spacing:-1.2px;max-width:680px}
+.hero p{font-size:14px;line-height:1.7;max-width:560px;color:#e9ddff}
+.hero-img{font-size:82px;filter:drop-shadow(0 10px 18px #0003)}
+.hero-btn{background:#fff;color:#4c1d95;padding:11px 20px;border-radius:9px;font-size:13px}
+.hero-btn2{padding:10px 18px;border-radius:9px;font-size:13px}
+.section-head{margin-bottom:16px}.section-head h2{font-size:21px;font-weight:800;letter-spacing:-.4px}
+.sort select{border:1px solid #e2e8f0;border-radius:9px;background:#fff;font-size:12px}
+.grid{grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:18px}
+.card{border:1px solid #e8eaf0;border-radius:15px;box-shadow:0 3px 12px #0f172a08;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-4px);box-shadow:0 12px 24px #0f172a12}
+.card img{height:auto;aspect-ratio:4/4.4;background:#f1f5f9}
+.card-body{padding:14px}.card-body h3{font-size:14px;line-height:1.45;font-weight:700;color:#1e293b}
+.tag{background:#f3e8ff;color:#6d28d9}.price{font-size:17px;color:#6d28d9}.stock{font-size:11px}
+.add-btn{background:#21143e;border-radius:9px;font-size:12px;padding:10px}.add-btn:hover{background:var(--primary)}
+.wish-btn{border-radius:9px}.features{max-width:1240px;gap:14px;margin:28px auto}.feat{border:1px solid #e8eaf0;border-radius:14px;box-shadow:0 3px 12px #0f172a06;padding:18px}.feat i{color:var(--primary)}.feat b{font-size:13px}.feat span{font-size:12px;color:#64748b}
+.drawer{box-shadow:-12px 0 35px #0f172a20;padding:22px}.drawer h2{font-size:19px;font-weight:800}.checkout-btn{background:var(--primary);border-radius:10px;font-size:14px}.checkout-btn:hover{background:#5b21b6}
+.modal{backdrop-filter:blur(3px)}.modal-box{border-radius:18px;box-shadow:0 20px 60px #0f172a30}.modal-info{padding:24px}.input{border:1px solid #e2e8f0;border-radius:9px;font-size:14px}.input:focus{border-color:var(--primary);box-shadow:0 0 0 3px #7c3aed18}
+footer{background:#17132a;color:#cbd5e1}
+@media(max-width:700px){.nav{padding:12px 16px}.logo{font-size:16px}.nav-icons{margin-left:auto}.section{padding:0 15px}.hero{padding:28px 20px;min-height:0}.hero h1{font-size:27px}.hero-img{font-size:58px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.card img{aspect-ratio:1/1.12}.card-body{padding:10px}.card-body h3{font-size:12px;min-height:35px}.price{font-size:15px}.features{padding:0 15px;gap:9px}.feat{padding:13px 8px}.nav-icons{gap:5px}.icon-btn{width:36px;height:36px}}
+
 </style>
 </head>
 <body>
