@@ -276,15 +276,9 @@
                                             <input type="number" id="prodPrice" class="form-control form-control-sm" required>
                                         </div>
                                     </div>
-                                    <div class="row g-2 mb-2">
-                                        <div class="col-6">
-                                            <label class="form-label small fw-bold">Stock Tersedia *</label>
-                                            <input type="number" id="prodStock" class="form-control form-control-sm" required>
-                                        </div>
-                                        <div class="col-6">
-                                            <label class="form-label small fw-bold">Ukuran</label>
-                                            <input type="text" id="prodSizes" class="form-control form-control-sm" value="S, M, L, XL">
-                                        </div>
+                                    <div class="mb-2">
+                                        <label class="form-label small fw-bold">Stock Tersedia *</label>
+                                        <input type="number" id="prodStock" class="form-control form-control-sm" min="0" required>
                                     </div>
                                     <div class="mb-2">
                                         <label class="form-label small fw-bold">URL Foto Produk atau Upload</label>
@@ -794,7 +788,6 @@
                             <img src="${p.image_url || 'https://placehold.co/80'}" style="width:42px;height:42px;object-fit:cover;border-radius:8px;">
                             <div>
                                 <div class="fw-bold">${p.name}</div>
-                                <div class="text-muted" style="font-size:0.72rem;">Ukuran: ${p.sizes}</div>
                             </div>
                         </div>
                     </td>
@@ -826,7 +819,6 @@
                     category: document.getElementById('prodCategory').value.trim(),
                     price: Number(document.getElementById('prodPrice').value),
                     stock: Number(document.getElementById('prodStock').value),
-                    sizes: document.getElementById('prodSizes').value.trim() || 'All Size',
                     image_url: imageUrl,
                     example_url: document.getElementById('prodExampleUrl').value.trim(),
                     description: document.getElementById('prodDesc').value.trim(),
@@ -860,7 +852,6 @@
             document.getElementById('prodCategory').value = p.category;
             document.getElementById('prodPrice').value = p.price;
             document.getElementById('prodStock').value = p.stock;
-            document.getElementById('prodSizes').value = p.sizes;
             document.getElementById('prodImageUrl').value = p.image_url || '';
             document.getElementById('prodExampleUrl').value = p.example_url || '';
             document.getElementById('prodDesc').value = p.description || '';
@@ -873,7 +864,6 @@
             document.getElementById('prodCategory').value = selectedAdminCategory === 'Semua' ? '' : selectedAdminCategory;
             document.getElementById('prodPrice').value = '';
             document.getElementById('prodStock').value = '';
-            document.getElementById('prodSizes').value = 'S, M, L, XL';
             document.getElementById('prodImageUrl').value = '';
             document.getElementById('prodImageFile').value = '';
             document.getElementById('prodExampleUrl').value = '';
